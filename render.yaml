@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: qc-workload
+    runtime: docker
+    repo: https://github.com/your-username/your-repo  # 替换为你的 GitHub 仓库地址
+    branch: main
+    envVars:
+      - key: DATABASE_URL
+        sync: false  # 部署时手动输入
+      - key: PORT
+        value: 8000
+    healthCheckPath: /api/health
+    region: singapore  # 新加坡节点，国内访问快
